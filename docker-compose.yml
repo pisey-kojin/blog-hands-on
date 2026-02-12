@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: simple_blog_app
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    depends_on:
+      - db
+  web:
+    image: nginx:latest
+    container_name: simple_blog_web
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+    depends_on:
+      - app
+    
+  db:
+    image: mysql:8.0
+    container_name: simple_blog_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: simple_blog
+      MYSQL_ROOT_PASSWORD: root  
+    ports:
+      - "3306:3306"
+
