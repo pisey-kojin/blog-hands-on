@@ -21,7 +21,12 @@
             <tbody>
                 @foreach($blogs as $blog)
                     <tr class="border-t hover:bg-gray-50">
-                        <td class="px-4 py-2">{{ $blog->title }}</td>
+                        <td class="px-4 py-2">
+                            <a href="{{ route('blogs.show', $blog)}}"
+                                class="text-blue-600 hover:underline">
+                                    {{ $blog->title }}
+                            </a>
+                        </td>
                         <td class="px-4 py-2">{{ $blog->published_at ?? 'N/A' }}</td>
                         <td class="px-4 py-2 space-x-2">
                             <a href="{{ route('blogs.edit', $blog->id) }}" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded">Edit</a>

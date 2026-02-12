@@ -68,4 +68,15 @@ class BlogController extends Controller
             ->route('blogs.index')
             ->with('success', 'Blog deleted successfully!');
     }
+
+    /**
+     * Display the detail of blog
+     * 
+     * @param Blog $blog
+     * @return View
+     */
+    public function show(Blog $blog)
+    {
+        return view('blogs.show', compact('blog'));
+    }
 }
