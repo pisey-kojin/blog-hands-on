@@ -30,5 +30,9 @@
         </a>
     </div>
 
+    <p class="text-gray-500 text-sm">
+        Author: {{ $blog->user->name }}
+    </p>
+
 </div>
 @endsection
