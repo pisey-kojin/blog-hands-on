@@ -14,8 +14,9 @@
             <thead>
                 <tr class="bg-gray-100">
                     <th class="text-left px-4 py-2">Title</th>
+                    <th class="text-left px-4 py-2">User</th>
                     <th class="text-left px-4 py-2">Published At</th>
-                    <th class="text-left px-4 py-2">Actions</th>
+                    <th class="text-left px-4 py-2"></th>
                 </tr>
             </thead>
             <tbody>
@@ -27,6 +28,7 @@
                                     {{ $blog->title }}
                             </a>
                         </td>
+                        <td class="px-4 py-2">{{ $blog->user->name }} </td>
                         <td class="px-4 py-2">{{ $blog->published_at ?? 'N/A' }}</td>
                         <td class="px-4 py-2 space-x-2">
                             <a href="{{ route('blogs.edit', $blog->id) }}" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded">Edit</a>

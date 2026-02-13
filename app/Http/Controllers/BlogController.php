@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBlogRequest;
 use App\Http\Requests\UpdateBlogRequest;
 use App\Models\Blog;
+use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
@@ -13,7 +14,10 @@ class BlogController extends Controller
      */
     public function index()
     {
-        $blogs = Blog::latest()->paginate(5);
+        /** @var App\Models\User */
+        $user = Auth::user();
+        $blogs = $user->blogs()->latest()->paginate(5);
+
         return view('blogs.index', compact('blogs'));
     }
 
@@ -30,8 +34,10 @@ class BlogController extends Controller
      */
     public function store(StoreBlogRequest $request)
     {
+        /** @var App\Models\User */
+        $user = Auth::user();
+        $user->blogs()->create($request->validated());
 
-        Blog::create($request->validated());
         return redirect()
             ->route('blogs.index')
             ->with('success', 'Blog created successfully!');
